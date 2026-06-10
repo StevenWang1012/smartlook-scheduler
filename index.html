@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartLook Scheduler Mockup</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --blue: #0078d4;
+        --slate-900: #0f172a;
+        --slate-700: #334155;
+        --slate-500: #64748b;
+        --slate-200: #e2e8f0;
+        --slate-100: #f1f5f9;
+        --white: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--slate-100);
+        color: var(--slate-900);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        border-bottom: 1px solid var(--slate-200);
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(12px);
+      }
+
+      .bar,
+      .shell {
+        width: min(1280px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .bar {
+        min-height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .brand,
+      .profile,
+      .search,
+      .metric,
+      .room-name,
+      .status {
+        display: flex;
+        align-items: center;
+      }
+
+      .logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: var(--blue);
+        color: white;
+        display: grid;
+        place-items: center;
+        margin-right: 12px;
+        box-shadow: 0 8px 18px rgba(0, 120, 212, 0.2);
+      }
+
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+
+      .brand h1 {
+        font-size: 16px;
+        line-height: 1.2;
+      }
+
+      .brand p,
+      .muted {
+        color: var(--slate-500);
+        font-size: 12px;
+      }
+
+      .search {
+        flex: 1;
+        max-width: 460px;
+        padding: 10px 12px;
+        border: 1px solid var(--slate-200);
+        border-radius: 10px;
+        background: #f8fafc;
+        color: var(--slate-500);
+        font-size: 14px;
+      }
+
+      .profile {
+        gap: 10px;
+        border: 1px solid var(--slate-200);
+        border-radius: 10px;
+        background: white;
+        padding: 7px 10px;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      }
+
+      .avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #bae6fd, #dbeafe);
+      }
+
+      .shell {
+        display: grid;
+        grid-template-columns: 260px minmax(0, 1fr) 320px;
+        gap: 20px;
+        padding: 22px 0;
+      }
+
+      .card,
+      .board {
+        border: 1px solid var(--slate-200);
+        border-radius: 10px;
+        background: white;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      }
+
+      .card {
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+
+      .card h2 {
+        font-size: 16px;
+        margin-bottom: 14px;
+      }
+
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .metric {
+        min-height: 90px;
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: space-between;
+        border-radius: 10px;
+        background: #f8fafc;
+        padding: 12px;
+      }
+
+      .metric strong {
+        font-size: 24px;
+      }
+
+      .ai {
+        line-height: 1.7;
+        color: var(--slate-700);
+        font-size: 14px;
+      }
+
+      .button {
+        width: 100%;
+        margin-top: 16px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--blue);
+        color: white;
+        padding: 11px 12px;
+        font-weight: 700;
+        font-size: 14px;
+      }
+
+      .board-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 18px;
+        border-bottom: 1px solid var(--slate-200);
+      }
+
+      .board-head h1 {
+        font-size: 26px;
+      }
+
+      .actions {
+        display: flex;
+        gap: 10px;
+      }
+
+      .ghost,
+      .primary {
+        height: 38px;
+        border-radius: 10px;
+        padding: 0 14px;
+        font-weight: 700;
+      }
+
+      .ghost {
+        border: 1px solid var(--slate-200);
+        background: white;
+        color: var(--slate-700);
+      }
+
+      .primary {
+        border: 0;
+        background: var(--blue);
+        color: white;
+      }
+
+      .timeline {
+        overflow-x: auto;
+      }
+
+      .grid {
+        min-width: 920px;
+      }
+
+      .row,
+      .time-row {
+        display: grid;
+        grid-template-columns: 180px repeat(8, 1fr);
+      }
+
+      .time-row {
+        background: #f8fafc;
+        border-bottom: 1px solid var(--slate-200);
+      }
+
+      .cell,
+      .room-cell {
+        min-height: 92px;
+        border-right: 1px dashed #e5e7eb;
+        border-bottom: 1px solid #f1f5f9;
+      }
+
+      .time-row .cell,
+      .time-row .room-cell {
+        min-height: auto;
+        padding: 14px;
+        border-right: 1px solid var(--slate-200);
+        text-align: center;
+        color: var(--slate-500);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .room-cell {
+        border-right: 1px solid var(--slate-200);
+        padding: 16px;
+        background: white;
+      }
+
+      .row {
+        position: relative;
+      }
+
+      .room-name {
+        gap: 10px;
+      }
+
+      .room-icon {
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        border-radius: 10px;
+        background: #eff6ff;
+        color: var(--blue);
+      }
+
+      .event {
+        position: absolute;
+        top: 16px;
+        height: 62px;
+        border-radius: 10px;
+        color: white;
+        padding: 10px 12px;
+        box-shadow: 0 14px 28px rgba(15, 23, 42, 0.16);
+      }
+
+      .event strong {
+        display: block;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        font-size: 14px;
+      }
+
+      .event span {
+        display: block;
+        margin-top: 5px;
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 12px;
+      }
+
+      .blue {
+        background: #2563eb;
+        left: 304px;
+        width: 160px;
+      }
+
+      .cyan {
+        background: #0891b2;
+        left: 484px;
+        width: 160px;
+      }
+
+      .green {
+        background: #059669;
+        left: 724px;
+        width: 240px;
+      }
+
+      .health {
+        margin-bottom: 16px;
+      }
+
+      .status {
+        justify-content: space-between;
+        font-size: 14px;
+        margin-bottom: 6px;
+      }
+
+      .track {
+        height: 8px;
+        border-radius: 999px;
+        background: #eef2f7;
+      }
+
+      .fill {
+        height: 100%;
+        border-radius: inherit;
+        background: var(--blue);
+      }
+
+      .meeting {
+        display: flex;
+        gap: 10px;
+        border-radius: 10px;
+        background: #f8fafc;
+        padding: 12px;
+        margin-top: 10px;
+      }
+
+      .dot {
+        width: 9px;
+        height: 9px;
+        margin-top: 6px;
+        border-radius: 999px;
+        background: #10b981;
+        flex: 0 0 auto;
+      }
+
+      @media (max-width: 1080px) {
+        .shell {
+          grid-template-columns: 1fr;
+        }
+
+        .search {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          <div class="logo">SL</div>
+          <div>
+            <h1>SmartLook Scheduler</h1>
+            <p>Enterprise meeting room command center</p>
+          </div>
+        </div>
+        <div class="search">搜尋會議、房間、同事...</div>
+        <div class="profile">
+          <div class="avatar"></div>
+          <div>
+            <strong>Alex Chen</strong>
+            <p class="muted">Admin</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <aside>
+        <section class="card">
+          <h2>今日概況</h2>
+          <div class="metrics">
+            <div class="metric"><span class="muted">房間使用率</span><strong>74%</strong></div>
+            <div class="metric"><span class="muted">今日會議</span><strong>18</strong></div>
+            <div class="metric"><span class="muted">可用房間</span><strong>3</strong></div>
+            <div class="metric"><span class="muted">參與人次</span><strong>64</strong></div>
+          </div>
+        </section>
+        <section class="card">
+          <h2>AI 建議</h2>
+          <p class="ai">14:00 的設計評審可改到焦點小組 (C)，釋放創意發想室給 6 人以上團隊。</p>
+          <button class="button">套用建議</button>
+        </section>
+      </aside>
+
+      <section class="board">
+        <div class="board-head">
+          <div>
+            <h1>會議室排程總覽</h1>
+            <p class="muted">2026/06/10, Wednesday · Taipei Office</p>
+          </div>
+          <div class="actions">
+            <button class="ghost">週視圖</button>
+            <button class="primary">新增預約</button>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="grid">
+            <div class="time-row">
+              <div class="room-cell">Rooms</div>
+              <div class="cell">09:00</div>
+              <div class="cell">10:00</div>
+              <div class="cell">11:00</div>
+              <div class="cell">12:00</div>
+              <div class="cell">13:00</div>
+              <div class="cell">14:00</div>
+              <div class="cell">15:00</div>
+              <div class="cell">16:00</div>
+            </div>
+            <div class="row">
+              <div class="room-cell room-name"><div class="room-icon">A</div><div><strong>決策會議室 (A)</strong><p class="muted">10 seats · 使用中</p></div></div>
+              <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+              <div class="event blue"><strong>產品週會</strong><span>10:00 - 11:00 · Alex Chen</span></div>
+            </div>
+            <div class="row">
+              <div class="room-cell room-name"><div class="room-icon">B</div><div><strong>創意發想室 (B)</strong><p class="muted">6 seats · 即將空出</p></div></div>
+              <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+              <div class="event cyan"><strong>營運月報</strong><span>11:30 - 12:30 · Mike Wang</span></div>
+            </div>
+            <div class="row">
+              <div class="room-cell room-name"><div class="room-icon">C</div><div><strong>焦點小組 (C)</strong><p class="muted">4 seats · 可預約</p></div></div>
+              <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+              <div class="event green"><strong>設計評審</strong><span>14:00 - 15:30 · Sarah Wu</span></div>
+            </div>
+            <div class="row">
+              <div class="room-cell room-name"><div class="room-icon">D</div><div><strong>大型演講廳 (D)</strong><p class="muted">30 seats · 15:00 後可用</p></div></div>
+              <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside>
+        <section class="card">
+          <h2>房間健康度</h2>
+          <div class="health"><div class="status"><strong>決策會議室 (A)</strong><span>78%</span></div><div class="track"><div class="fill" style="width: 78%"></div></div></div>
+          <div class="health"><div class="status"><strong>創意發想室 (B)</strong><span>62%</span></div><div class="track"><div class="fill" style="width: 62%"></div></div></div>
+          <div class="health"><div class="status"><strong>焦點小組 (C)</strong><span>35%</span></div><div class="track"><div class="fill" style="width: 35%"></div></div></div>
+          <div class="health"><div class="status"><strong>大型演講廳 (D)</strong><span>84%</span></div><div class="track"><div class="fill" style="width: 84%"></div></div></div>
+        </section>
+        <section class="card">
+          <h2>近期會議</h2>
+          <div class="meeting"><div class="dot"></div><div><strong>產品週會</strong><p class="muted">討論下季度的產品路線圖</p></div></div>
+          <div class="meeting"><div class="dot"></div><div><strong>設計評審</strong><p class="muted">Review 新版首頁 UI</p></div></div>
+        </section>
+      </aside>
+    </main>
+  </body>
+</html>
